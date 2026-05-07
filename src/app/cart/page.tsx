@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -41,6 +42,7 @@ const TYPE_COLORS: Record<string, string> = {
 };
 
 export default function CartPage() {
+  const router = useRouter();
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
 
   useEffect(() => {
@@ -213,10 +215,13 @@ export default function CartPage() {
                 <div className="border-border bg-muted space-y-2 rounded-2xl border p-4">
                   <p className="text-sm font-semibold">Cart summary</p>
                   <p className="text-muted-foreground text-sm">
-                    Review your selection and go to checkout when you're ready.
+                    Review your selection and go to checkout when you&apos;re ready.
                   </p>
                 </div>
-                <Button className="hover:bg-primary/90 w-full transition-colors hover:cursor-pointer">
+                <Button
+                  className="hover:bg-primary/90 w-full transition-colors hover:cursor-pointer"
+                  onClick={() => router.push("/checkout")}
+                >
                   Proceed to Checkout
                 </Button>
               </div>
