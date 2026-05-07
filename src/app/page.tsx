@@ -12,8 +12,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { ShoppingCart } from "lucide-react";
+import { ShoppingCart, Download } from "lucide-react";
 import { toast } from "sonner";
+import { downloadCsv, downloadExcel, formatDescription, formatPrice } from "@/lib/export";
 
 interface Pokemon {
   id: number;
@@ -287,6 +288,47 @@ export default function Home() {
     setCurrentPage(page);
   };
 
+  // Export handlers
+  const handleExportCurrentPageCsv = () => {
+    const exportData = currentPokemons.map((pokemon) => ({
+      name: pokemon.name,
+      price: formatPrice(pokemon.base_experience, pokemon.id),
+      description: formatDescription(pokemon.types),
+    }));
+    downloadCsv(exportData, `pokemon-export-page-${currentPage}.csv`);
+    toast.success(`Exported ${exportData.length} Pokemon to CSV`);
+  };
+
+  const handleExportCurrentPageExcel = () => {
+    const exportData = currentPokemons.map((pokemon) => ({
+      name: pokemon.name,
+      price: formatPrice(pokemon.base_experience, pokemon.id),
+      description: formatDescription(pokemon.types),
+    }));
+    downloadExcel(exportData, `pokemon-export-page-${currentPage}.xlsx`);
+    toast.success(`Exported ${exportData.length} Pokemon to Excel`);
+  };
+
+  const handleExportAllFilteredCsv = () => {
+    const exportData = processedPokemons.map((pokemon) => ({
+      name: pokemon.name,
+      price: formatPrice(pokemon.base_experience, pokemon.id),
+      description: formatDescription(pokemon.types),
+    }));
+    downloadCsv(exportData, "pokemon-export-all-filtered.csv");
+    toast.success(`Exported ${exportData.length} Pokemon to CSV`);
+  };
+
+  const handleExportAllFilteredExcel = () => {
+    const exportData = processedPokemons.map((pokemon) => ({
+      name: pokemon.name,
+      price: formatPrice(pokemon.base_experience, pokemon.id),
+      description: formatDescription(pokemon.types),
+    }));
+    downloadExcel(exportData, "pokemon-export-all-filtered.xlsx");
+    toast.success(`Exported ${exportData.length} Pokemon to Excel`);
+  };
+
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center">
@@ -443,6 +485,70 @@ export default function Home() {
               )}
             </div>
           )}
+        </div>
+
+        {/* Export Controls */}
+        <div className="mb-8 rounded-lg border border-dashed border-blue-300 bg-blue-50 p-4 dark:border-blue-700 dark:bg-blue-950">
+          <div className="mb-3 flex items-center gap-2">
+            <Download className="text-blue-600 dark:text-blue-400" size={18} />
+            <h3 className="font-semibold text-blue-900 dark:text-blue-100">
+              Export Pokemon Data
+            </h3>
+          </div>
+          <div className="space-y-3">
+            <div>
+              <p className="text-sm font-medium text-blue-800 dark:text-blue-200">
+                Current Page ({currentPokemons.length} Pokemon)
+              </p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <Button
+                  onClick={handleExportCurrentPageCsv}
+                  variant="outline"
+                  size="sm"
+                  className="border-blue-300 text-blue-700 hover:bg-blue-100 dark:border-blue-600 dark:text-blue-300 dark:hover:bg-blue-900"
+                >
+                  <Download className="mr-2" size={16} />
+                  Export as CSV
+                </Button>
+                <Button
+                  onClick={handleExportCurrentPageExcel}
+                  variant="outline"
+                  size="sm"
+                  className="border-blue-300 text-blue-700 hover:bg-blue-100 dark:border-blue-600 dark:text-blue-300 dark:hover:bg-blue-900"
+                >
+                  <Download className="mr-2" size={16} />
+                  Export as Excel
+                </Button>
+              </div>
+            </div>
+            {processedPokemons.length > currentPokemons.length && (
+              <div>
+                <p className="text-sm font-medium text-blue-800 dark:text-blue-200">
+                  All Filtered Results ({processedPokemons.length} Pokemon)
+                </p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <Button
+                    onClick={handleExportAllFilteredCsv}
+                    variant="outline"
+                    size="sm"
+                    className="border-blue-300 text-blue-700 hover:bg-blue-100 dark:border-blue-600 dark:text-blue-300 dark:hover:bg-blue-900"
+                  >
+                    <Download className="mr-2" size={16} />
+                    Export All as CSV
+                  </Button>
+                  <Button
+                    onClick={handleExportAllFilteredExcel}
+                    variant="outline"
+                    size="sm"
+                    className="border-blue-300 text-blue-700 hover:bg-blue-100 dark:border-blue-600 dark:text-blue-300 dark:hover:bg-blue-900"
+                  >
+                    <Download className="mr-2" size={16} />
+                    Export All as Excel
+                  </Button>
+                </div>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Pokemon Grid */}
