@@ -123,9 +123,9 @@ export default function Home() {
         setLoading(true);
         setError(null);
 
-        // Fetch the first 1350 Pokemon for performance and reliability
+        // Fetch the first 500 Pokemon for performance and reliability
         const listResponse = await fetch(
-          "https://pokeapi.co/api/v2/pokemon?limit=1350"
+          "https://pokeapi.co/api/v2/pokemon?limit=500"
         );
         const listData: PokemonListResponse = await listResponse.json();
 

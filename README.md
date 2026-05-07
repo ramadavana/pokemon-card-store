@@ -1,36 +1,116 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pokemon Card Store
 
-## Getting Started
+Proyek ini adalah aplikasi web untuk toko kartu Pokemon yang dibangun menggunakan [Next.js](https://nextjs.org), sebuah framework React untuk web development.
 
-First, run the development server:
+## Fitur Utama
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Tampilan kartu Pokemon dengan detail lengkap
+- Sistem keranjang belanja
+- Halaman admin untuk manajemen
+- UI responsif menggunakan komponen Shadcn/ui
+- Dukungan untuk sorting, filtering, dan pagination
+
+## Prasyarat
+
+Sebelum menjalankan proyek ini, pastikan Anda memiliki:
+
+- [Node.js](https://nodejs.org/) versi 18 atau lebih tinggi
+- [npm](https://www.npmjs.com/) atau [yarn](https://yarnpkg.com/) atau [pnpm](https://pnpm.io/)
+
+## Instalasi
+
+1. **Clone repository ini:**
+   ```bash
+   git clone <URL-repository-ini>
+   cd pokemon-card-store
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   # atau
+   yarn install
+   # atau
+   pnpm install
+   ```
+
+## Menjalankan Proyek
+
+1. **Jalankan server development:**
+   ```bash
+   npm run dev
+   # atau
+   yarn dev
+   # atau
+   pnpm dev
+   ```
+
+2. **Buka browser dan akses:**
+   [http://localhost:3000](http://localhost:3000)
+
+   Halaman akan terbuka secara otomatis, dan aplikasi akan reload otomatis saat Anda melakukan perubahan pada kode.
+
+## Struktur Proyek
+
+```
+pokemon-card-store/
+├── src/
+│   ├── app/                 # Halaman Next.js App Router
+│   │   ├── layout.tsx       # Layout utama
+│   │   ├── page.tsx         # Halaman utama
+│   │   ├── admin/           # Halaman admin
+│   │   └── cart/            # Halaman keranjang
+│   ├── components/          # Komponen React
+│   │   ├── PokemonCard.tsx  # Komponen kartu Pokemon
+│   │   ├── Providers.tsx    # Providers untuk context
+│   │   └── ui/              # Komponen UI Shadcn/ui
+│   ├── hooks/               # Custom hooks
+│   ├── lib/                 # Utility functions
+│   └── types/               # TypeScript type definitions
+├── public/                  # Static assets
+├── docs/                    # Dokumentasi API dan fitur
+└── package.json             # Dependencies dan scripts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Scripts yang Tersedia
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `npm run dev` - Jalankan server development
+- `npm run build` - Build aplikasi untuk production
+- `npm run start` - Jalankan aplikasi production
+- `npm run lint` - Jalankan ESLint untuk pemeriksaan kode
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Teknologi yang Digunakan
 
-## Learn More
+- **Next.js** - Framework React untuk web
+- **TypeScript** - Untuk type safety
+- **Tailwind CSS** - Untuk styling
+- **Shadcn/ui** - Komponen UI yang dapat dikustomisasi
+- **ESLint** - Untuk linting kode
 
-To learn more about Next.js, take a look at the following resources:
+## Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Proyek ini dapat di-deploy ke platform seperti Vercel, Netlify, atau server lainnya yang mendukung Next.js.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Untuk deploy ke Vercel:
 
-## Deploy on Vercel
+1. Push kode ke repository GitHub
+2. Connect repository ke Vercel
+3. Deploy otomatis akan dilakukan
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Kontribusi
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Jika Anda ingin berkontribusi:
+
+1. Fork repository ini
+2. Buat branch baru untuk fitur Anda
+3. Commit perubahan Anda
+4. Push ke branch Anda
+5. Buat Pull Request
+
+## Lisensi
+
+Proyek ini menggunakan lisensi MIT. Lihat file LICENSE untuk detail lebih lanjut.
+
+## Dukungan
+
+Jika Anda memiliki pertanyaan atau masalah, silakan buat issue di repository ini.
